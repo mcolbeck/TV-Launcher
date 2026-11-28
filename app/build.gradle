@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'home.simple.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'home.simple.tv'
+        minSdk 28
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
