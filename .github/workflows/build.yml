@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' version '8.5.2' apply false }
+
+SIMPLE HOME - Sony Bravia, Android 9
+
+1. BUILD (free GitHub account, done in a web browser on a computer)
+   a. Create a new repository.
+   b. Upload everything in this folder. The .github folder is hidden on some
+      computers; if it does not upload, use "Add file > Create new file", name it
+      .github/workflows/build.yml and paste in the contents of that file.
+   c. Open the Actions tab, wait for "Build APK" to finish.
+   d. Open the finished run, download "tv-launcher", unzip to get app-debug.apk.
+
+2. PREPARE THE TV
+   Settings > Device Preferences > About > press OK on "Build" seven times.
+   Then Device Preferences > Developer options > turn on USB / network debugging.
+   Note the TV's IP address from the network settings.
+
+3. INSTALL (computer with Google's "SDK Platform-Tools", same network)
+   adb connect TV_IP_ADDRESS        (accept the prompt on the TV)
+   adb install app-debug.apk
+
+4. TEST FIRST
+   Open Simple Home from the TV's apps list. Check apps and Settings open.
+
+5. MAKE IT THE HOME SCREEN (only after step 4 works)
+   adb shell pm disable-user --user 0 com.google.android.tvlauncher
+   Press Home. If asked, choose Simple Home and "Always".
+
+   UNDO at any time:
+   adb shell pm enable com.google.android.tvlauncher
+
+   Keep debugging on so the undo command still works.
+
+CONTROLS
+   OK              open app
+   Hold OK         move to front, hide, app info
+   Hold OK on Settings tile    show hidden apps
+
+UPDATING
+   Each cloud build is signed with a new key, so run
+   "adb uninstall home.simple.tv" before installing a newer build.
+   If it is your home screen, run the UNDO command first.
+
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+rootProject.name = "tvlauncher"
+include ':app'
